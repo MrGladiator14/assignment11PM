@@ -1,0 +1,53 @@
+1. try Block
+The try block contains the code that you want to execute.
+Python will execute the code inside the try block line by line.
+If no exception occurs during the execution of the try block, the program continues to the else block (if present) or skips to the finally block.
+If an exception occurs in the try block, the rest of the code in the try block is skipped, and Python moves to the appropriate except block.
+2. except Block
+The except block is used to handle specific exceptions that may occur in the try block.
+If an exception occurs in the try block and matches the type of exception specified in an except block, the code inside that except block is executed.
+Once the except block is executed, Python moves to the finally block (if present).
+If no exception occurs, or if the exception type does not match any except block, the except block is skipped.
+3. else Block
+The else block is optional and is executed only if no exceptions occur in the try block.
+If an exception occurs in the try block, the else block is skipped entirely.
+The purpose of the else block is to execute code that should only run when the try block is successful (i.e., no errors occur).
+4. finally Block
+The finally block is also optional and always executes, regardless of whether an exception occurred or not.
+It is typically used for cleanup actions, such as closing files or releasing resources.
+Even if an exception occurs and is not handled (or if a return, break, or other control flow statement is encountered), the code in the finally block will still execute before the program continues or terminates.
+Execution Flow Summary
+The code in the try block runs first.
+If an exception occurs:
+The rest of the try block is skipped.
+The matching except block (if any) executes.
+If no exception occurs:
+The code in the else block (if present) executes.
+Regardless of whether an exception occurred or not:
+The code in the finally block (if present) executes.
+
+bryson@bryson-Nitro-15:~/dev/week3/assignment11PM/partC$ python exception_flow_example.py 
+=== Test with valid JSON ===
+1. TRY block: Starting execution
+2. TRY block: Successfully parsed {'name': 'Alice', 'age': 25}
+4. ELSE block: No exceptions occurred, processing valid data
+   Name: Alice, Age: 25
+5. FINALLY block: Cleanup operations (always executes)
+
+=== Test with invalid JSON ===
+1. TRY block: Starting execution
+3. EXCEPT block: JSON decode error - Expecting value: line 1 column 23 (char 22)
+5. FINALLY block: Cleanup operations (always executes)
+
+=== What happens if exception occurs in ELSE block ===
+1. TRY block: Starting execution
+2. TRY block: Successfully parsed {'name': 'Charlie'}
+4. ELSE block: No exceptions occurred, processing valid data
+5. FINALLY block: Cleanup operations (always executes)
+Traceback (most recent call last):
+  File "/home/bryson/dev/week3/assignment11PM/partC/exception_flow_example.py", line 63, in <module>
+    demonstrate_else_exception()
+  File "/home/bryson/dev/week3/assignment11PM/partC/exception_flow_example.py", line 57, in demonstrate_else_exception
+    age = parsed['age']  # Key doesn't exist
+          ~~~~~~^^^^^^^
+KeyError: 'age'

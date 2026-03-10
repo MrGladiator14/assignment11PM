@@ -1,0 +1,25 @@
+2026-03-10 21:44:07,691 - INFO - Found 6 CSV files to process
+2026-03-10 21:44:07,691 - INFO - Processing file: malformed.csv
+2026-03-10 21:44:07,698 - ERROR - Unexpected error processing malformed.csv: Unexpected processing error: 'NoneType' object has no attribute 'strip'
+2026-03-10 21:44:07,698 - ERROR - Full traceback:
+Traceback (most recent call last):
+  File "/home/bryson/dev/week3/assignment11PM/partB/file_processor_resilient.py", line 170, in process_single_file
+    aggregates = self.calculate_aggregates(data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bryson/dev/week3/assignment11PM/partB/file_processor_resilient.py", line 121, in calculate_aggregates
+    value = row.get(column, "").strip()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'strip'
+
+2026-03-10 21:44:07,698 - INFO - Processing file: valid_data.csv
+2026-03-10 21:44:07,699 - INFO - Successfully processed valid_data.csv
+2026-03-10 21:44:07,699 - INFO - Processing file: empty_file.csv
+2026-03-10 21:44:07,699 - ERROR - Failed to process empty_file.csv: File is empty: empty_file.csv
+2026-03-10 21:44:07,699 - INFO - Processing file: non_utf8.csv
+2026-03-10 21:44:07,699 - INFO - Successfully processed non_utf8.csv
+2026-03-10 21:44:07,700 - INFO - Processing file: headers_only.csv
+2026-03-10 21:44:07,700 - ERROR - Failed to process headers_only.csv: No data rows found in CSV: headers_only.csv
+2026-03-10 21:44:07,700 - INFO - Processing file: mixed_data_types.csv
+2026-03-10 21:44:07,700 - INFO - Successfully processed mixed_data_types.csv
+2026-03-10 21:44:07,701 - INFO - Processing report saved to: processing_report.json
+2026-03-10 21:44:07,701 - INFO - Summary: 3 successful, 3 failed (50.0% success rate)

@@ -1,0 +1,122 @@
+{
+  "files_processed": [
+    {
+      "filename": "valid_data.csv",
+      "aggregates": {
+        "total_rows": 4,
+        "total_columns": 4,
+        "column_names": [
+          "name",
+          "age",
+          "salary",
+          "department"
+        ],
+        "numeric_columns": {
+          "age": {
+            "count": 4,
+            "sum": 118.0,
+            "mean": 29.5,
+            "min": 25.0,
+            "max": 35.0
+          },
+          "salary": {
+            "count": 4,
+            "sum": 235000.0,
+            "mean": 58750.0,
+            "min": 50000.0,
+            "max": 70000.0
+          }
+        },
+        "non_numeric_columns": [
+          "name",
+          "department"
+        ]
+      }
+    },
+    {
+      "filename": "non_utf8.csv",
+      "aggregates": {
+        "total_rows": 3,
+        "total_columns": 3,
+        "column_names": [
+          "name",
+          "age",
+          "city"
+        ],
+        "numeric_columns": {
+          "age": {
+            "count": 3,
+            "sum": 83.0,
+            "mean": 27.666666666666668,
+            "min": 25.0,
+            "max": 30.0
+          }
+        },
+        "non_numeric_columns": [
+          "name",
+          "city"
+        ]
+      }
+    },
+    {
+      "filename": "mixed_data_types.csv",
+      "aggregates": {
+        "total_rows": 4,
+        "total_columns": 5,
+        "column_names": [
+          "name",
+          "age",
+          "score",
+          "active",
+          "notes"
+        ],
+        "numeric_columns": {
+          "age": {
+            "count": 4,
+            "sum": 118.0,
+            "mean": 29.5,
+            "min": 25.0,
+            "max": 35.0
+          },
+          "score": {
+            "count": 3,
+            "sum": 275.5,
+            "mean": 91.83333333333333,
+            "min": 87.2,
+            "max": 95.5
+          }
+        },
+        "non_numeric_columns": [
+          "name",
+          "active",
+          "notes"
+        ]
+      }
+    }
+  ],
+  "files_failed": [
+    "malformed.csv",
+    "empty_file.csv",
+    "headers_only.csv"
+  ],
+  "error_details": {
+    "malformed.csv": {
+      "error": "Unexpected processing error: 'NoneType' object has no attribute 'strip'",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/bryson/dev/week3/assignment11PM/partB/file_processor_resilient.py\", line 170, in process_single_file\n    aggregates = self.calculate_aggregates(data)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/bryson/dev/week3/assignment11PM/partB/file_processor_resilient.py\", line 121, in calculate_aggregates\n    value = row.get(column, \"\").strip()\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'strip'\n"
+    },
+    "empty_file.csv": {
+      "error": "File is empty: empty_file.csv",
+      "traceback": "NoneType: None\n"
+    },
+    "headers_only.csv": {
+      "error": "No data rows found in CSV: headers_only.csv",
+      "traceback": "NoneType: None\n"
+    }
+  },
+  "summary": {
+    "total_files_found": 6,
+    "files_successfully_processed": 3,
+    "files_failed": 3,
+    "success_rate": 50.0
+  }
+}

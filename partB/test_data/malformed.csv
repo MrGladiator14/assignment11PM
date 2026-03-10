@@ -1,0 +1,4 @@
+name,age,salary
+John,25,50000
+Jane,30
+Bob,35,70000,extra_field

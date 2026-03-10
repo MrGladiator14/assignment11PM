@@ -1,0 +1,1 @@
+Write a Python decorator @retry(max_attempts=3, delay=1) that retries a function upon any exception. Use exponential backoff where the delay doubles after each failure (e.g., 1s, 2s, 4s). Include necessary imports and a brief usage example.

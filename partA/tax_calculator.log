@@ -1,0 +1,4 @@
+2026-03-10 21:25:39,111 - INFO - Tax calculated successfully for income: ₹1,000,000.00
+2026-03-10 21:25:56,792 - INFO - Tax calculated successfully for income: ₹5,000,000.00
+2026-03-10 21:26:03,575 - INFO - Calculator session ended by user (KeyboardInterrupt)
+2026-03-10 21:26:03,575 - INFO - Tax calculator session ended

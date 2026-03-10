@@ -1,0 +1,5 @@
+name,age,score,active,notes
+Alice,25,95.5,true,Excellent performer
+Bob,30,87.2,false,Needs improvement
+Charlie,28,92.8,true,Good team player
+Diana,35,,true,On leave

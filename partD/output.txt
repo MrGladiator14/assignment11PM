@@ -1,0 +1,35 @@
+Critical Evaluation of Retry Decorator
+Edge Case Handling:
+
+Missing validation: No checks for negative max_attempts, negative delay, or zero backoff_factor
+Integer overflow risk: current_delay *= backoff_factor could cause overflow with large attempts
+No timeout mechanism: Total execution time is unbounded
+Resource cleanup: No handling for functions that need cleanup between attempts
+Function Metadata Preservation:
+
+✅ Properly implemented: Uses @functools.wraps(func) on line 21
+Preserves __name__, __doc__, __annotations__, and other metadata
+Exception Handling:
+
+✅ Distinguishes retryable exceptions: exceptions parameter allows specifying which exceptions to retry (line 29)
+✅ Non-retryable exceptions bubble up: Exceptions not in the tuple are not caught
+❌ No exception categorization: Could benefit from built-in retryable vs non-retryable distinction
+Key Improvements Needed:
+
+Input validation: Add parameter checks at decorator creation
+Jitter support: Add random jitter to prevent thundering herd problems
+Logging framework: Replace print statements with proper logging
+Callback mechanism: Add hooks for retry attempts and final failure
+Async support: Currently only works with synchronous functions
+Circuit breaker: Consider adding circuit breaker pattern for repeated failures
+
+
+bryson@bryson-Nitro-15:~/dev/week3/assignment11PM/partD$ python retry_decorator.py 
+Testing unreliable function:
+Attempt 1 failed for unreliable_function. Error: ValueError: Random failure occurred!. Retrying in 1 seconds...
+Attempt 2 failed for unreliable_function. Error: ValueError: Random failure occurred!. Retrying in 2 seconds...
+Function unreliable_function failed after 3 attempts. Final error: ValueError: Random failure occurred!
+Final failure: Random failure occurred!
+
+Testing specific exception function:
+Final failure: Runtime error - won't be retried!
